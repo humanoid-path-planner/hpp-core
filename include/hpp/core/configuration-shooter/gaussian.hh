@@ -95,7 +95,7 @@ class HPP_CORE_DLLAPI Gaussian : public ConfigurationShooter {
   /// \sa Gaussian::sigma
   Gaussian(const DevicePtr_t& robot)
       : robot_(robot),
-        center_(robot->currentConfiguration()),
+        center_(robot->neutralConfiguration()),
         sigmas_(robot->numberDof()) {
     sigma(1. / 4.);
   }
