@@ -54,7 +54,8 @@ class HPP_CORE_DLLAPI Gaussian : public ConfigurationShooter {
   void center(ConfigurationIn_t c) {
     if (c.size() != robot_->numberDof()) {
       std::ostringstream os;
-      os << "hpp::core::ConfigurationShooter::Gaussian: configuration provided as "
+      os << "hpp::core::ConfigurationShooter::Gaussian: configuration provided "
+            "as "
             "input is of size ";
       os << c.size();
       os << ", size should be equal to the robot config size: "
