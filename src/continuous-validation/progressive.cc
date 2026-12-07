@@ -34,6 +34,7 @@
 #include <hpp/core/straight-path.hh>
 #include <hpp/util/debug.hh>
 #include <limits>
+#include <sstream>
 
 #include "continuous-validation/helper.hh"
 #include "continuous-validation/intervals.hh"
@@ -116,12 +117,13 @@ bool Progressive::validateStraightPath(
           static_cast<double>((progNow - progStart).total_milliseconds()) /
           1000.0;
       if (progElapsed > timeOut_) {
-        hppDout(error, "Progressive::validateStraightPath timed out after "
-                           << nStep << " steps / " << progElapsed
-                           << "s without covering [" << tmin << ", " << tmax
-                           << "] (stuck near t=" << t << ")");
+        std::ostringstream oss;
+        oss << "Progressive::validateStraightPath timed out after " << nStep
+            << " steps / " << progElapsed << "s without covering [" << tmin
+            << ", " << tmax << "] (stuck near t=" << t << ")";
+        hppDout(error, oss.str());
         report = PathValidationReportPtr_t(new PathValidationReport(
-            t, ValidationReportPtr_t(new ProjectionError())));
+            t, ValidationReportPtr_t(new ProjectionError(oss.str()))));
         valid = false;
         break;
       }
