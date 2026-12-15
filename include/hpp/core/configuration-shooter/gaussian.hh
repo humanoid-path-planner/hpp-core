@@ -52,7 +52,7 @@ class HPP_CORE_DLLAPI Gaussian : public ConfigurationShooter {
   }
 
   void center(ConfigurationIn_t c) {
-    if (c.size() != robot_->numberDof()) {
+    if (c.size() != robot_->configSize()) {
       std::ostringstream os;
       os << "hpp::core::ConfigurationShooter::Gaussian: configuration provided "
             "as "
